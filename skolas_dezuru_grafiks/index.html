@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Skolas dežūru grafiks</title>
+</head>
+
+<body>
+
+<h1>Tīra skola sākas ar mums</h1>
+<p style="color: #1e66d0; font-size: 16px;">
+    Šajā tabulā tu vari ievadīt savu vārdu un redzēt skolas dežūru grafiku citiem skolēniem.
+</p>
+<!-- KLASES POGAS -->
+<button onclick="showClass('11A')">11A</button>
+<button onclick="showClass('11B')">11B</button>
+<button onclick="showClass('11C')">11C</button>
+<button onclick="clearWeek()">Notīrīt nedēļu</button>
+<br><br>
+
+<!-- VĀRDA IEVADES LAUKS -->
+<input type="text" id="nameInput" placeholder="Ievadi vārdu">
+<button onclick="addName()">Pievienot</button>
+
+<br><br>
+
+<!-- TABULA -->
+<table border="1" id="table">
+    <tr>
+        <th>Diena</th>
+        <th>Atbildīgais</th>
+    </tr>
+</table>
+
+<!-- LOĢIKA -->
+
+<script>
+
+    // Pašreiz izvēlētā klase
+    let currentClass = "11A";
+
+    // Dežūru dati
+    let data = {
+        "11A": [
+            { diena: "Pirmdiena", a1: "", a2: "" },
+            { diena: "Otrdiena", a1: "", a2: "" },
+            { diena: "Trešdiena", a1: "", a2: "" },
+            { diena: "Ceturtdiena", a1: "", a2: "" },
+            { diena: "Piektdiena", a1: "", a2: "" }
+        ],
+        "11B": [
+            { diena: "Pirmdiena", a1: "", a2: "" },
+            { diena: "Otrdiena", a1: "", a2: "" },
+            { diena: "Trešdiena", a1: "", a2: "" },
+            { diena: "Ceturtdiena", a1: "", a2: "" },
+            { diena: "Piektdiena", a1: "", a2: "" }
+        ],
+        "11C": [
+            { diena: "Pirmdiena", a1: "", a2: "" },
+            { diena: "Otrdiena", a1: "", a2: "" },
+            { diena: "Trešdiena", a1: "", a2: "" },
+            { diena: "Ceturtdiena", a1: "", a2: "" },
+            { diena: "Piektdiena", a1: "", a2: "" }
+        ]
+    };
+
+    // Tabulas atjaunošana
+    function render() {
+        let table = document.getElementById("table");
+
+        let html = `
+        <tr>
+            <th>Diena</th>
+            <th>Atbildīgais 1</th>
+            <th>Atbildīgais 2</th>
+        </tr>
+    `;
+
+        data[currentClass].forEach(item => {
+            html += `
+            <tr>
+                <td>${item.diena}</td>
+                <td>${item.a1 || "-"}</td>
+                <td>${item.a2 || "-"}</td>
+            </tr>
+        `;
+        });
+
+        table.innerHTML = html;
+    }
+
+    // Klases izvēle
+    function showClass(className) {
+        currentClass = className;
+        render();
+    }
+
+    // Vārda pievienošana tabulai
+    function addName() {
+        let input = document.getElementById("nameInput");
+        let name = input.value;
+
+        if (!name) return;
+
+        let arr = data[currentClass];
+
+        // aizpilda pirmo brīvo vietu
+        for (let i = 0; i < arr.length; i++) {
+            if (arr[i].a1 === "") {
+                arr[i].a1 = name;
+                break;
+            } else if (arr[i].a2 === "") {
+                arr[i].a2 = name;
+                break;
+            }
+        }
+
+        input.value = "";
+        render();
+    }
+
+    // Nedēļas notīrīšana
+    function clearWeek() {
+        let arr = data[currentClass];
+
+        for (let i = 0; i < arr.length; i++) {
+            arr[i].a1 = "";
+            arr[i].a2 = "";
+        }
+
+        render();
+    }
+
+    // Sākuma renderēšana
+    render();
+
+</script>
+
+</body>
+</html>
